@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://o2eg.com/schemas/ch_play-run-state-v1.schema.json",
+  "title": "ch_play durable run state",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "experiment_id",
+    "run_id",
+    "state",
+    "current_step",
+    "manifest",
+    "manifest_hash",
+    "plan_hash",
+    "artifacts",
+    "warnings",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "schema_version": {"const": "ch_play/run-state-v1"},
+    "experiment_id": {"type": "string"},
+    "run_id": {"type": "string"},
+    "state": {
+      "enum": [
+        "queued",
+        "running",
+        "cancelling",
+        "succeeded",
+        "partial",
+        "failed",
+        "cancelled",
+        "interrupted"
+      ]
+    },
+    "current_step": {"type": "string"},
+    "manifest": {"type": "string"},
+    "manifest_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "plan_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "artifacts": {"type": "array", "items": {"type": "object"}},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "error": {"type": ["object", "null"]},
+    "created_at": {"type": "string"},
+    "updated_at": {"type": "string"}
+  }
+}

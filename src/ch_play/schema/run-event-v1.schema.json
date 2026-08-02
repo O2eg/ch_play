@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://o2eg.com/schemas/ch_play-run-event-v1.schema.json",
+  "title": "ch_play append-only run event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "sequence",
+    "timestamp",
+    "run_id",
+    "type",
+    "state",
+    "step",
+    "data"
+  ],
+  "properties": {
+    "schema_version": {"const": "ch_play/run-event-v1"},
+    "sequence": {"type": "integer", "minimum": 1},
+    "timestamp": {"type": "string"},
+    "run_id": {"type": "string"},
+    "type": {"type": "string"},
+    "state": {"type": ["string", "null"]},
+    "step": {"type": ["string", "null"]},
+    "data": {"type": "object"}
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://o2eg.com/schemas/ch_play-v1.schema.json",
+  "title": "ch_play ClickHouse experiment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["api_version", "kind", "metadata", "spec"],
+  "properties": {
+    "api_version": {"const": "ch_play/v1"},
+    "kind": {"const": "ClickHouseExperiment"},
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{1,62}$"}
+      }
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stand", "workload"],
+      "properties": {
+        "artifact_root": {"type": "string", "minLength": 1},
+        "stand": {"$ref": "#/$defs/stand"},
+        "workload": {"$ref": "#/$defs/workload"},
+        "diagnostics": {"$ref": "#/$defs/diagnostics"}
+      }
+    }
+  },
+  "$defs": {
+    "stand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["config"],
+      "properties": {
+        "config": {"type": "string", "minLength": 1},
+        "project": {"type": "string", "minLength": 1},
+        "timeout_seconds": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "workload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project", "profiles"],
+      "properties": {
+        "project": {"type": "string", "minLength": 1},
+        "profiles": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+          }
+        },
+        "database": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,62}$"
+        },
+        "scale": {"type": "number", "exclusiveMinimum": 0},
+        "seed": {"type": "integer"},
+        "duration_seconds": {"type": "integer", "minimum": 1},
+        "workers": {"type": "integer", "minimum": 1},
+        "install": {"type": "boolean"},
+        "recreate": {"type": "boolean"},
+        "resource_monitor": {"type": "boolean"}
+      }
+    },
+    "diagnostics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "collection_mode": {"enum": ["remote", "remote-db-only"]},
+        "target_scope": {"enum": ["node", "cluster"]},
+        "interval_seconds": {"type": "number", "minimum": 0.2},
+        "report_name": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+        }
+      }
+    }
+  }
+}
